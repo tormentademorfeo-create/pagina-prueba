@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. José Perales — Psiquiatría</title>
+<meta name="description" content="Consulta privada de psiquiatría: con enfoque en neurociencias y psicofarmacología basada en evidencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #10161f;
+    --ink-soft: #1c2531;
+    --paper: #f6f4ef;
+    --paper-dim: #eae7de;
+    --sage: #6b7d63;
+    --sage-dim: #8b9a83;
+    --line: rgba(16,22,31,0.12);
+    --line-on-ink: rgba(246,244,239,0.16);
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  /* ---------- Signature element: neural trace ---------- */
+  .trace-divider{
+    width:100%; height:56px; overflow:hidden; position:relative;
+  }
+  .trace-divider svg{ width:100%; height:100%; display:block; }
+  .trace-path{
+    fill:none; stroke:var(--sage); stroke-width:1.4; opacity:0.55;
+    stroke-dasharray:6 7; stroke-linecap:round;
+  }
+  .trace-node{ fill:var(--sage); opacity:0.8; }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,244,239,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px; max-width:1080px; margin:0 auto;
+  }
+  .brand{
+    font-family:var(--font-display); font-size:1.15rem; font-weight:500;
+    letter-spacing:0.01em;
+  }
+  .brand span{ color:var(--sage); }
+  .nav-links{ display:flex; gap:32px; font-size:0.92rem; color:var(--ink-soft); }
+  .nav-links a{ position:relative; padding:4px 0; }
+  .nav-links a:focus-visible, .btn:focus-visible, a:focus-visible{
+    outline:2px solid var(--sage); outline-offset:3px; border-radius:2px;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--sage); transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{
+    font-size:0.88rem; padding:9px 18px; border:1px solid var(--ink);
+    border-radius:2px; transition:background 0.2s ease, color 0.2s ease;
+  }
+  .nav-cta:hover{ background:var(--ink); color:var(--paper); }
+  .menu-toggle{ display:none; }
+
+  @media (max-width:760px){
+    .nav-links{ display:none; }
+    .menu-toggle{ display:block; font-size:0.85rem; border:1px solid var(--ink); padding:8px 14px; border-radius:2px; background:none; font-family:var(--font-body); }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:110px 0 90px;
+    position:relative;
+  }
+  .hero-eyebrow{
+    font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--sage-dim); margin-bottom:22px; font-weight:500;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{
+    content:''; width:22px; height:1px; background:var(--sage-dim);
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-size:clamp(2.4rem, 5.2vw, 4.1rem);
+    font-weight:400;
+    line-height:1.06;
+    letter-spacing:-0.01em;
+    max-width:14ch;
+  }
+  .hero h1 em{ font-style:italic; color:var(--sage); font-weight:500; }
+  .hero-sub{
+    margin-top:26px; font-size:1.08rem; color:var(--ink-soft);
+    max-width:46ch; line-height:1.7;
+  }
+  .hero-actions{ margin-top:40px; display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-block; padding:14px 28px; font-size:0.92rem; font-weight:500;
+    border-radius:2px; transition:all 0.2s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ background:var(--sage); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  /* ---------- Section scaffolding ---------- */
+  section{ padding:78px 0; }
+  .section-head{ margin-bottom:52px; max-width:56ch; }
+  .section-num{
+    font-size:0.8rem; color:var(--sage-dim); letter-spacing:0.1em;
+    text-transform:uppercase; margin-bottom:14px; font-weight:500;
+  }
+  .section-head h2{
+    font-family:var(--font-display); font-weight:400;
+    font-size:clamp(1.7rem, 3vw, 2.3rem); line-height:1.2;
+  }
+  .section-head p{ margin-top:16px; color:var(--ink-soft); font-size:1.02rem; }
+
+  /* ---------- About ---------- */
+  .about{ background:var(--paper-dim); }
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;
+  }
+  @media (max-width:800px){ .about-grid{ grid-template-columns:1fr; gap:36px; } }
+  .about-copy p{ margin-bottom:18px; color:var(--ink-soft); font-size:1.02rem; }
+  .about-copy p:last-child{ margin-bottom:0; }
+  .credentials{ border-left:2px solid var(--sage); padding-left:24px; }
+  .credentials dt{
+    font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--sage-dim); margin-top:22px; font-weight:600;
+  }
+  .credentials dt:first-child{ margin-top:0; }
+  .credentials dd{ font-size:0.98rem; margin-top:6px; color:var(--ink); }
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media (max-width:800px){ .services-grid{ grid-template-columns:1fr; } }
+  .service-card{
+    background:var(--paper); padding:36px 32px;
+  }
+  .service-index{
+    font-family:var(--font-display); font-size:0.95rem; color:var(--sage);
+    margin-bottom:18px; display:block;
+  }
+  .service-card h3{
+    font-family:var(--font-display); font-weight:500; font-size:1.25rem;
+    margin-bottom:12px;
+  }
+  .service-card p{ color:var(--ink-soft); font-size:0.95rem; }
+
+  /* ---------- Approach / signature strip ---------- */
+  .approach{ background:var(--ink); color:var(--paper); }
+  .approach .section-num{ color:var(--sage-dim); }
+  .approach .section-head h2{ color:var(--paper); }
+  .approach-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center;
+  }
+  @media (max-width:800px){ .approach-grid{ grid-template-columns:1fr; gap:40px; } }
+  .approach-copy p{ color:rgba(246,244,239,0.72); margin-bottom:16px; font-size:1rem; }
+  .approach-list{ list-style:none; }
+  .approach-list li{
+    padding:16px 0; border-top:1px solid var(--line-on-ink);
+    display:flex; justify-content:space-between; font-size:0.95rem;
+    color:rgba(246,244,239,0.85);
+  }
+  .approach-list li:last-child{ border-bottom:1px solid var(--line-on-ink); }
+  .approach-list li span{ color:var(--sage-dim); font-size:0.85rem; }
+
+  /* ---------- Contact ---------- */
+  .contact{ background:var(--paper-dim); }
+  .contact-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px;
+  }
+  @media (max-width:800px){ .contact-grid{ grid-template-columns:1fr; } }
+  .contact-list{ list-style:none; }
+  .contact-list li{
+    padding:20px 0; border-top:1px solid var(--line);
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .contact-list li:last-child{ border-bottom:1px solid var(--line); }
+  .contact-label{ font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--sage-dim); font-weight:600; }
+  .contact-value{ font-size:1.05rem; }
+  .contact-value a:hover{ color:var(--sage); }
+
+  .privacy-note{
+    margin-top:28px; font-size:0.85rem; color:var(--ink-soft);
+    border-left:2px solid var(--line); padding-left:16px;
+  }
+
+  footer{
+    padding:32px 0; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:0.82rem; color:var(--sage-dim); flex-wrap:wrap; gap:12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">Dr. [Nombre] <span>·</span> Psiquiatría</div>
+    <div class="nav-links">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#enfoque">Enfoque</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a href="#contacto" class="nav-cta">Agendar consulta</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-eyebrow">Consulta privada de psiquiatría</div>
+      <h1>Atención psiquiátrica <em>basada en evidencia</em>, con tiempo para escuchar</h1>
+      <p class="hero-sub">
+        Consulta para adolescentes y adultos, con especial atención a la
+        neurobiología detrás de cada diagnóstico y a la relación terapéutica
+        como parte central del tratamiento.
+      </p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn btn-primary">Agendar primera cita</a>
+        <a href="#sobre-mi" class="btn btn-ghost">Conocer mi formación</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trace-divider" aria-hidden="true">
+    <svg viewBox="0 0 1080 56" preserveAspectRatio="none">
+      <path class="trace-path" d="M0,28 C120,10 180,50 300,28 C420,8 480,48 600,28 C720,8 780,48 900,28 C960,18 1020,38 1080,28"/>
+      <circle class="trace-node" cx="300" cy="28" r="3"/>
+      <circle class="trace-node" cx="600" cy="28" r="3"/>
+      <circle class="trace-node" cx="900" cy="28" r="3"/>
+    </svg>
+  </div>
+
+  <section class="about" id="sobre-mi">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-num">01 — Sobre mí</div>
+        <h2>Formación clínica y trayectoria</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            [Aquí va un párrafo breve de presentación: años de experiencia,
+            institución donde se formó, y qué le llevó a especializarse en
+            psiquiatría. Ejemplo: "Soy médico psiquiatra egresado de ___,
+            con más de X años de experiencia en el sector público y privado,
+            atendiendo casos de complejidad diversa en consulta externa
+            e interconsulta hospitalaria."]
+          </p>
+          <p>
+            [Segundo párrafo: filosofía de tratamiento. Ejemplo: "Creo en un
+            abordaje que integra la evidencia farmacológica más actual con
+            una escucha genuina — el diagnóstico es un punto de partida,
+            no una etiqueta fija."]
+          </p>
+        </div>
+        <dl class="credentials">
+          <dt>Formación</dt>
+          <dd>[Universidad / especialidad / año de egreso]</dd>
+          <dt>Certificación</dt>
+          <dd>[Consejo Mexicano de Psiquiatría — vigencia]</dd>
+          <dt>Experiencia institucional</dt>
+          <dd>[Institución pública / hospital / años]</dd>
+          <dt>Áreas de interés</dt>
+          <dd>[Psicofarmacología clínica, neurociencias, psiquiatría del adolescente, etc.]</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="servicios">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-num">02 — Servicios</div>
+        <h2>Modalidades de atención</h2>
+        <p>Cada consulta inicial incluye una evaluación clínica completa antes de definir un plan de tratamiento.</p>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-index">01</span>
+        <h3>Consulta de adultos</h3>
+        <p>Evaluación y tratamiento de trastornos del estado de ánimo, ansiedad, y otras condiciones psiquiátricas del adulto.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-index">02</span>
+        <h3>Psiquiatría del adolescente</h3>
+        <p>Valoración especializada en población adolescente, con comunicación cercana a familias y escuela cuando es pertinente.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-index">03</span>
+        <h3>Segunda opinión</h3>
+        <p>Revisión de diagnóstico y esquema de tratamiento actual, para pacientes que buscan una valoración independiente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach" id="enfoque">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-num">03 — Enfoque</div>
+        <h2>Cómo trabajo</h2>
+      </div>
+      <div class="approach-grid">
+        <div class="approach-copy">
+          <p>
+            [Párrafo sobre el método: cómo estructura una primera consulta,
+            qué tan seguido son las citas de seguimiento, uso de escalas
+            clínicas estandarizadas, comunicación entre citas, etc.]
+          </p>
+          <p>
+            [Opcional: mención breve de un caso general o filosofía de
+            tratamiento sin detalles identificables — recordar
+            confidencialidad clínica.]
+          </p>
+        </div>
+        <ul class="approach-list">
+          <li>Primera consulta <span>60–90 min</span></li>
+          <li>Seguimiento <span>30–45 min</span></li>
+          <li>Modalidad <span>Presencial / En línea</span></li>
+          <li>Idiomas <span>Español · Inglés</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="trace-divider" aria-hidden="true">
+    <svg viewBox="0 0 1080 56" preserveAspectRatio="none">
+      <path class="trace-path" d="M0,28 C120,10 180,50 300,28 C420,8 480,48 600,28 C720,8 780,48 900,28 C960,18 1020,38 1080,28"/>
+      <circle class="trace-node" cx="300" cy="28" r="3"/>
+      <circle class="trace-node" cx="600" cy="28" r="3"/>
+      <circle class="trace-node" cx="900" cy="28" r="3"/>
+    </svg>
+  </div>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <div class="section-head">
+            <div class="section-num">04 — Contacto</div>
+            <h2>Agendar una cita</h2>
+            <p>Escribe directamente o solicita informes por los siguientes medios.</p>
+          </div>
+          <div class="privacy-note">
+            [Aviso de privacidad breve: cómo se resguardan los datos de contacto
+            que el paciente comparte al escribir, conforme a la LFPDPPP.]
+          </div>
+        </div>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">Teléfono / WhatsApp</span>
+            <span class="contact-value"><a href="tel:+52">[+52 xx xxxx xxxx]</a></span>
+          </li>
+          <li>
+            <span class="contact-label">Correo</span>
+            <span class="contact-value"><a href="mailto:contacto@tudominio.com">contacto@tudominio.com</a></span>
+          </li>
+          <li>
+            <span class="contact-label">Consultorio</span>
+            <span class="contact-value">[Dirección / colonia / ciudad]</span>
+          </li>
+          <li>
+            <span class="contact-label">Horario</span>
+            <span class="contact-value">[Días y horario de atención]</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+    <span>© 2026 Dr. [Nombre] — Cédula profesional [xxxxxxx]</span>
+    <span>Sitio informativo — no sustituye una valoración médica urgente</span>
+  </div>
+</footer>
+
+</body>
+</html>
